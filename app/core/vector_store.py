@@ -30,5 +30,9 @@ class VectorStore:
     def count(self):
         return self.index.ntotal
 
+    def search(self, query_vector: np.ndarray, top_k: int):
+        distances, indices = self.index.search(query_vector, top_k)
+        return indices[0]
+
 
 vector_store = VectorStore()
