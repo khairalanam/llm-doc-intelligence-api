@@ -7,9 +7,9 @@ class HealthResponse(BaseModel):
 
 
 class StatsResponse(BaseModel):
-    documents_ingested: int
-    total_queries: int
-    avg_latency_ms: float
+    total_documents: int
+    total_chunks: int
+    avg_ingestion_time_ms: float
 
 
 class IngestRequest(BaseModel):
@@ -23,3 +23,14 @@ class IngestResponse(BaseModel):
     embedding_dim: int
     ingestion_time_ms: int
     status: str
+
+
+class QueryRequest(BaseModel):
+    question: str
+    top_k: int = 3
+
+
+class QueryResponse(BaseModel):
+    answer: str
+    context_chunks: int
+    latency_ms: int
