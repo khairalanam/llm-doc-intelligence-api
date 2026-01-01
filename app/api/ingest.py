@@ -19,7 +19,7 @@ def ingest_document(request: IngestRequest):
     chunks = chunk_text(request.text)
 
     embeddings, embedding_time = create_embeddings(chunks)
-    vector_store.add(embeddings)
+    vector_store.add(embeddings, chunks)
 
     update_stats(len(chunks), embedding_time)
 
