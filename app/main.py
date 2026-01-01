@@ -3,11 +3,13 @@ from .models.schemas import HealthResponse, StatsResponse
 from .core.stats import get_stats
 from .api.ingest import router as ingest_router
 from .api.query import router as query_router
+from .api.ingest_file import router as ingest_file_router
 
 
 app = FastAPI(title="LLM Document Intelligence API")
 app.include_router(ingest_router)
 app.include_router(query_router)
+app.include_router(ingest_file_router)
 
 
 @app.get("/")
