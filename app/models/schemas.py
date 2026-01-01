@@ -10,6 +10,9 @@ class StatsResponse(BaseModel):
     total_documents: int
     total_chunks: int
     avg_ingestion_time_ms: float
+    total_queries: int
+    avg_query_latency_ms: float
+    context_hit_rate: float
 
 
 class IngestRequest(BaseModel):
@@ -33,4 +36,5 @@ class QueryRequest(BaseModel):
 class QueryResponse(BaseModel):
     answer: str
     context_chunks: int
-    latency_ms: int
+    latency_ms: float
+    context_hit: bool
