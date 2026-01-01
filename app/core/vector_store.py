@@ -13,15 +13,17 @@ EMBEDDING_DIM = 384
 
 
 class VectorStore:
-    def __init__(self):
-        if os.path.exists(DATA_PATH) and os.path.getsize(DATA_PATH) > 0:
-            self.index = faiss.read_index(DATA_PATH)
+    def __init__(self, faiss_path=DATA_PATH, chunks_path=CHUNKS_PATH):
+        self.faiss_path = faiss_path
+        self.chunks_path = chunks_path
+        if os.path.exists(self.faiss_path) and os.path.getsize(self.faiss_path) > 0:
+            self.index = faiss.read_index(self.faiss_path)
         else:
             self.index = faiss.IndexFlatL2(EMBEDDING_DIM)
-            faiss.write_index(self.index, DATA_PATH)
+            faiss.write_index(self.index, self.faiss_path)
 
-        if os.path.exists(CHUNKS_PATH):
-            with open(CHUNKS_PATH, "rb") as f:
+        if os.path.exists(self.chunks_path) and os.path.getsize(self.chunks_path) > 0:
+            with open(self.chunks_path, "rb") as f:
                 self.chunks = pickle.load(f)
         else:
             self.chunks = []
@@ -36,8 +38,8 @@ class VectorStore:
         self.index.add(vectors)
         self.chunks.extend(chunks)
 
-        faiss.write_index(self.index, DATA_PATH)
-        with open(CHUNKS_PATH, "wb") as f:
+        faiss.write_index(self.index, self.faiss_path)
+        with open(self.chunks_path, "wb") as f:
             pickle.dump(self.chunks, f)
 
     def count(self):
@@ -48,7 +50,11 @@ class VectorStore:
         return indices[0]
 
     def get_chunks(self, indices):
-        return [self.chunks[i] for i in indices]
+        valid_chunks = [self.chunks[i]
+                        for i in indices if 0 <= i < len(self.chunks)]
+        if len(valid_chunks) < len(indices):
+            print("Warning: some requested indices were invalid and skipped.")
+        return valid_chunks
 
 
 vector_store = VectorStore()
