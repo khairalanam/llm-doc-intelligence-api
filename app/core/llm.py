@@ -1,22 +1,33 @@
+import os
 import requests
 
-OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_BASE_URL = os.getenv(
+    "OLLAMA_BASE_URL",
+    "http://localhost:11434"
+)
+
+OLLAMA_MODEL = os.getenv(
+    "OLLAMA_MODEL",
+    "phi3:mini"
+)
+
 OLLAMA_GENERATE_URL = f"{OLLAMA_BASE_URL}/api/generate"
-OLLAMA_MODEL = "phi3:mini"
 
 
 def check_ollama():
     try:
-        r = requests.get(f"{OLLAMA_BASE_URL}/api/tags", timeout=2)
+        r = requests.get(f"{OLLAMA_BASE_URL}/api/tags", timeout=3)
         r.raise_for_status()
 
         models = [m["name"] for m in r.json().get("models", [])]
         if OLLAMA_MODEL not in models:
-            raise RuntimeError(f"Model '{OLLAMA_MODEL}' not found in Ollama")
+            raise RuntimeError(
+                f"Model '{OLLAMA_MODEL}' not found. Available: {models}"
+            )
 
     except Exception as e:
         raise RuntimeError(
-            "Ollama is not running on http://localhost:11434"
+            f"Ollama not reachable at {OLLAMA_BASE_URL}"
         ) from e
 
 
