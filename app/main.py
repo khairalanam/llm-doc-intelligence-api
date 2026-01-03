@@ -6,6 +6,8 @@ from .api.query import router as query_router
 from .api.ingest_file import router as ingest_file_router
 from .core.llm import check_ollama
 from contextlib import asynccontextmanager
+from dotenv import load_dotenv
+load_dotenv()
 
 
 @asynccontextmanager
