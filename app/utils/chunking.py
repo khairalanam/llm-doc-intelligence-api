@@ -1,12 +1,12 @@
-def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list[str]:
+def chunk_text(text: str, chunk_size=500, overlap=100) -> list[str]:
+    words = text.split()
     chunks = []
-    start = 0
 
-    while start < len(text):
+    start = 0
+    while start < len(words):
         end = start + chunk_size
-        chunk = text[start:end]
+        chunk = " ".join(words[start:end])
         chunks.append(chunk)
-        start += chunk_size - overlap
+        start = end - overlap
 
     return chunks
-
