@@ -30,7 +30,7 @@ class IngestResponse(BaseModel):
 
 class QueryRequest(BaseModel):
     question: str
-    top_k: int = 3
+    top_k: int = 2
 
 
 class QueryResponse(BaseModel):
