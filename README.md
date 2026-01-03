@@ -162,7 +162,7 @@ All core components and API routes are covered.
 
 ## 📜 License
 
-MIT License
+[MIT License](LICENSE)
 
 ## 🙌 Acknowledgements
 
