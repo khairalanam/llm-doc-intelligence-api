@@ -2,7 +2,7 @@ import requests
 
 OLLAMA_BASE_URL = "http://localhost:11434"
 OLLAMA_GENERATE_URL = f"{OLLAMA_BASE_URL}/api/generate"
-OLLAMA_MODEL = "mistral:latest"
+OLLAMA_MODEL = "phi3:mini"
 
 
 def check_ollama():
@@ -22,13 +22,20 @@ def check_ollama():
 
 def generate_answer(context: str, question: str) -> str:
     prompt = f"""
-Answer the question using only the context below.
+You are a helpful assistant answering questions strictly from the provided context.
+
+Rules:
+- If the answer is not in the context, say "I don't know".
+- Be concise and factual.
+- Do not hallucinate.
 
 Context:
 {context}
 
 Question:
 {question}
+
+Answer:
 """
 
     response = requests.post(
