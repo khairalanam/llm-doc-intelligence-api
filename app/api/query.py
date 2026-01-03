@@ -10,6 +10,8 @@ from ..core.stats import update_query_stats
 from ..core.cache import cached_query_embedding, cached_answer
 import numpy as np
 
+MAX_CONTEXT_CHARS = 1500  # Max characters from context to send to LLM
+
 """
 Dummy ingest request body for testing:
 {
@@ -44,7 +46,10 @@ def query_docs(request: QueryRequest):
     hit = context_hit(request.question, chunks)
 
     # --- LLM ---
-    context = "\n".join(chunks)
+
+    context = "\n\n".join(chunks)
+    context = context[:MAX_CONTEXT_CHARS]
+
     answer = cached_answer(context, request.question)
 
     latency_ms = int((time.perf_counter() - start) * 1000)
